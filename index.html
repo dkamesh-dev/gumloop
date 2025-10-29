@@ -3,55 +3,100 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Upload Document</title>
-  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-</head>
-<body class="bg-gray-100 flex items-center justify-center min-h-screen">
-  <div class="bg-white p-8 rounded-2xl shadow-md w-full max-w-md text-center">
-    <h1 class="text-2xl font-semibold mb-4">Upload Document</h1>
-    <p class="text-gray-600 mb-6">Upload your document below. Once you click OK, it will automatically extract data and send it to Slack.</p>
-    
-    <form id="uploadForm" enctype="multipart/form-data">
-      <input type="file" id="fileInput" name="file" accept=".pdf,.docx,.txt" required
-        class="block w-full border border-gray-300 rounded-lg mb-4 p-2" />
-      <button type="submit"
-        class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">OK</button>
-    </form>
+  <title>Upload a Document</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f2f5fa;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-    <p id="status" class="mt-4 text-sm text-gray-700"></p>
+    .upload-container {
+      background: #fff;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 350px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .custom-file-upload {
+      border: 2px dashed #6c63ff;
+      padding: 30px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+      color: #6c63ff;
+      font-weight: 500;
+    }
+
+    .custom-file-upload:hover {
+      background: #f0efff;
+    }
+
+    #file-name {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .ok-btn {
+      margin-top: 25px;
+      padding: 10px 20px;
+      background: #6c63ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .ok-btn:hover {
+      background: #574fdd;
+    }
+  </style>
+</head>
+<body>
+  <div class="upload-container">
+    <h2>Upload a Document</h2>
+    <label for="file-upload" class="custom-file-upload">
+      Click to Choose File
+    </label>
+    <input id="file-upload" type="file" />
+    <div id="file-name">No file selected</div>
+    <button class="ok-btn" onclick="confirmFile()">OK</button>
   </div>
 
   <script>
-    const form = document.getElementById('uploadForm');
-    const status = document.getElementById('status');
+    const fileInput = document.getElementById("file-upload");
+    const fileName = document.getElementById("file-name");
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const file = document.getElementById('fileInput').files[0];
-      if (!file) return alert('Please select a file to upload.');
-
-      const formData = new FormData();
-      formData.append('uploaded_file', file);
-
-      status.textContent = 'Uploading... Please wait.';
-
-      try {
-        // Replace with your Gumloop public form endpoint
-        const response = await fetch('https://www.gumloop.com/form/2Yur8g7izH4PDcYgy1Nv9q', {
-          method: 'POST',
-          body: formData
-        });
-
-        if (response.ok) {
-          status.textContent = '✅ File uploaded successfully! Data extraction started.';
-        } else {
-          status.textContent = '❌ Upload failed. Please try again.';
-        }
-      } catch (error) {
-        console.error(error);
-        status.textContent = '⚠️ Something went wrong.';
-      }
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files[0];
+      fileName.textContent = file ? file.name : "No file selected";
     });
+
+    function confirmFile() {
+      if (fileInput.files.length === 0) {
+        alert("Please select a file first!");
+      } else {
+        alert(`File "${fileInput.files[0].name}" selected successfully!`);
+      }
+    }
   </script>
 </body>
 </html>
+
+        
